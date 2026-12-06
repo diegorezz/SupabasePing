@@ -1,0 +1,16 @@
+name: Ping Supabase
+
+on:
+  schedule:
+    - cron: '0 12 */3 * *'
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -X GET \
+            'https://vihbomwmmjtflxnuvwrr.supabase.co/rest/v1/acessos?limit=1' \
+            -H 'apikey: ${{ secrets.SUPABASE_ANON_KEY }}' \
+            -H 'Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}'
